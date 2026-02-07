@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/sidebar";
 import { BellIcon, CreditCardIcon, LogOutIcon, UserCircle2Icon } from "lucide-react";
 import { DotsVerticalIcon } from "@radix-ui/react-icons";
+import { useTranslations } from "next-intl";
 
 const userData = {
   name: "Toby Belhome",
@@ -27,6 +28,7 @@ const userData = {
 
 export function NavUser() {
   const { isMobile } = useSidebar();
+  const t = useTranslations("userMenu");
 
   return (
     <SidebarMenu>
@@ -44,7 +46,7 @@ export function NavUser() {
                 <span className="truncate font-medium">{userData.name}</span>
                 <span className="text-muted-foreground truncate text-xs">{userData.email}</span>
               </div>
-              <DotsVerticalIcon className="ml-auto size-4" />
+              <DotsVerticalIcon className="ms-auto size-4" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -68,21 +70,21 @@ export function NavUser() {
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <UserCircle2Icon />
-                Account
+                {t("account")}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <CreditCardIcon />
-                Billing
+                {t("billing")}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <BellIcon />
-                Notifications
+                {t("notifications")}
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <LogOutIcon />
-              Log out
+              {t("logOut")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

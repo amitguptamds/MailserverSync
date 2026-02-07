@@ -6,7 +6,8 @@ import { ChevronsUpDown, ShoppingBagIcon, UserCircle2Icon } from "lucide-react";
 import { PlusIcon } from "@radix-ui/react-icons";
 import { usePathname } from "next/navigation";
 import { useIsTablet } from "@/hooks/use-mobile";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 import {
   Sidebar,
@@ -37,6 +38,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const pathname = usePathname();
   const { setOpen, setOpenMobile, isMobile } = useSidebar();
   const isTablet = useIsTablet();
+  const t = useTranslations("common");
+  const tSidebar = useTranslations("sidebar");
 
   useEffect(() => {
     if (isMobile) setOpenMobile(false);
@@ -55,8 +58,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton className="hover:text-foreground h-10 group-data-[collapsible=icon]:px-0! hover:bg-[var(--primary)]/5">
                   <Logo />
-                  <span className="text-foreground font-semibold">Shadcn UI Kit</span>
-                  <ChevronsUpDown className="ml-auto group-data-[collapsible=icon]:hidden" />
+                  <span className="text-foreground font-semibold">{tSidebar("brandName")}</span>
+                  <ChevronsUpDown className="ms-auto group-data-[collapsible=icon]:hidden" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -64,15 +67,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 side={isMobile ? "bottom" : "right"}
                 align="end"
                 sideOffset={4}>
-                <DropdownMenuLabel>Projects</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("projects")}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem className="flex items-center gap-3">
                   <div className="flex size-8 items-center justify-center rounded-md border">
                     <ShoppingBagIcon className="text-muted-foreground size-4" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-sm font-medium">E-commerce</span>
-                    <span className="text-xs text-green-700">Active</span>
+                    <span className="text-sm font-medium">{tSidebar("ecommerceProject")}</span>
+                    <span className="text-xs text-green-700">{t("active")}</span>
                   </div>
                 </DropdownMenuItem>
                 <DropdownMenuItem className="flex items-center gap-3">
@@ -80,14 +83,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     <UserCircle2Icon className="text-muted-foreground size-4" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-sm font-medium">Blog Platform</span>
-                    <span className="text-muted-foreground text-xs">Inactive</span>
+                    <span className="text-sm font-medium">{tSidebar("blogPlatform")}</span>
+                    <span className="text-muted-foreground text-xs">{t("inactive")}</span>
                   </div>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <Button className="w-full">
                   <PlusIcon />
-                  New Project
+                  {t("newProject")}
                 </Button>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -102,15 +105,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarFooter>
         <Card className="gap-4 overflow-hidden py-4 group-data-[collapsible=icon]:hidden">
           <CardHeader className="px-3">
-            <CardTitle>Download</CardTitle>
+            <CardTitle>{t("download")}</CardTitle>
             <CardDescription>
-              Unlock lifetime access to all dashboards, templates and components.
+              {t("downloadDescription")}
             </CardDescription>
           </CardHeader>
           <CardContent className="px-3">
             <Button className="w-full" asChild>
-              <Link href="https://shadcnuikit.com/pricing" target="_blank">
-                Get Shadcn UI Kit
+              <Link href={"https://shadcnuikit.com/pricing" as any} target="_blank">
+                {t("getStarted")}
               </Link>
             </Button>
           </CardContent>

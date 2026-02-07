@@ -4,7 +4,8 @@ import React, { useEffect, useState } from "react";
 import { CommandIcon, SearchIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 import {
   CommandDialog,
@@ -22,6 +23,8 @@ import { navItems } from "@/components/layout/sidebar/nav-main";
 export default function Search() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const t = useTranslations("header");
+  const tGroups = useTranslations("sidebar.groups");
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -40,7 +43,7 @@ export default function Search() {
         <SearchIcon className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
         <Input
           className="h-9 w-full cursor-pointer rounded-md border pr-4 pl-10 text-sm shadow-xs"
-          placeholder="Search..."
+          placeholder={t("searchPlaceholder")}
           type="search"
           onFocus={() => setOpen(true)}
         />
@@ -60,22 +63,21 @@ export default function Search() {
             <DialogTitle></DialogTitle>
           </DialogHeader>
         </VisuallyHidden>
-        <CommandInput placeholder="Type a command or search..." />
+        <CommandInput placeholder={t("searchPlaceholder")} />
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
           {navItems.map((route) => (
-            <React.Fragment key={route.title}>
-              <CommandGroup heading={route.title}>
+            <React.Fragment key={route.groupKey}>
+              <CommandGroup heading={tGroups(route.groupKey)}>
                 {route.items.map((item, key) => (
-                  <CommandItem
+                  <SearchItem
                     key={key}
+                    item={item}
                     onSelect={() => {
                       setOpen(false);
-                      router.push(item.href);
-                    }}>
-                    {item.icon && <item.icon />}
-                    <span>{item.title}</span>
-                  </CommandItem>
+                      router.push(item.href as any);
+                    }}
+                  />
                 ))}
               </CommandGroup>
               <CommandSeparator />
@@ -84,5 +86,21 @@ export default function Search() {
         </CommandList>
       </CommandDialog>
     </div>
+  );
+}
+
+function SearchItem({
+  item,
+  onSelect
+}: {
+  item: { titleKey: string; translationNamespace: string; icon?: any; href: string };
+  onSelect: () => void;
+}) {
+  const t = useTranslations(item.translationNamespace);
+  return (
+    <CommandItem onSelect={onSelect}>
+      {item.icon && <item.icon />}
+      <span>{t(item.titleKey)}</span>
+    </CommandItem>
   );
 }
