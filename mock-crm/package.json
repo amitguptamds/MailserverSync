@@ -1,0 +1,22 @@
+{
+    "name": "mock-crm",
+    "version": "1.0.0",
+    "description": "Mock CRM API for MailserverSync development and testing",
+    "main": "dist/index.js",
+    "scripts": {
+        "dev": "npx ts-node src/index.ts",
+        "build": "npx tsc",
+        "start": "node dist/index.js"
+    },
+    "dependencies": {
+        "cors": "^2.8.6",
+        "express": "^5.2.1"
+    },
+    "devDependencies": {
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/node": "^25.3.0",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3"
+    }
+}
